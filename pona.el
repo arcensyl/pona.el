@@ -1,8 +1,8 @@
-;;; pona.el -*- lexical-binding: t; -*-
+;;; pona.el --- Support for the constructed language Toki Pona -*- lexical-binding: t; -*-
 
-;; Author: Arcensyl <contact@arcensyl.me>
+;; Author: Arcensyl <dev@arcensyl.me>
 ;; Version: 0.1.0
-;; Package-Requires: ((emacs, quail))
+;; Package-Requires: ((emacs "28.1"))
 ;; Keywords: language
 
 ;; This file is NOT part of GNU Emacs.
@@ -18,7 +18,7 @@
 ;; GNU General Public License for more details.
 ;;
 ;; You should have received a copy of the GNU General Public License
-;; along with this program. If not, see <http://www.gnu.org/licenses/>.
+;; along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 ;;; Commentary:
 
