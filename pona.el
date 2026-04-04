@@ -22,6 +22,9 @@
 
 ;;; Commentary:
 
+;; This package provides support for the constructed language Toki Pona. Its provides an
+;; input method and various other utilities for the Sitelen Pona script.
+
 ;;; Code:
 
 (require 'cl-lib)
