@@ -30,7 +30,7 @@
 (require 'cl-lib)
 (require 'quail)
 
-;; TODO: Add support for cartouches and the 'pi' particle.
+;; TODO: Add support for the 'pi' particle.
 
 (defgroup pona nil
   "Support for the constructed language Toki Pona."
@@ -121,6 +121,10 @@ These words are sourced from `pona-core-word-alist' and `pona-user-word-alist'."
           pona-user-word-alist)
   
   (quail-defrule "+" #x0200D) ; zero-width joiner
+
+  (quail-defrule "[" (vector (string #xF1990 #x0200D))) ; open cartouche
+  (quail-defrule "]" (vector (string #x0200D #xF1991))) ; close cartouche
+  (quail-defrule "=" (vector (string #x0200D #xF1992))) ; extend cartouche
   
   nil)
 
@@ -146,6 +150,35 @@ Requires a font with appropriate OpenType shaping tables."
       (aref composition-function-table #x200D)))))
 
 (pona--setup-glyph-composition)
+
+;;;; Cartouches
+
+;;;###autoload
+(defun pona-region-to-cartouche (start end)
+  "Enclose the current region in a Sitelen Pona cartouche."
+  (interactive "r")
+  (let* ((region (buffer-substring start end))
+         (cartouche-start (string #xF1990 #x0200D))
+         (cartouche-end (string #x0200D #xF1991))
+         
+         (raw-cartouche-content (cl-loop for char across region
+                                         nconcing (list char #x0200D #xF1992)))
+         
+         (cartouche-content (apply #'string raw-cartouche-content))
+         (cartouche (concat cartouche-start cartouche-content cartouche-end)))
+    (delete-region start end)
+    (insert cartouche)))
+
+;;;###autoload
+(defun pona-cartouche-to-region (start end)
+  "Remove a Sitelen Pona cartouche from the current region."
+  (interactive "r")
+  (let* ((cartouche-start (string #xF1990 #x0200D))
+         (cartouche-end (string #x0200D #xF1991))
+         (cartouche-bridge (string #x0200D #xF1992))
+         (pattern (concat "[" cartouche-start "|" cartouche-bridge "|" cartouche-end "]"))
+         (inhibit-message t))
+    (replace-regexp pattern "" nil start end)))
 
 (provide 'pona)
 ;;; pona.el ends here
